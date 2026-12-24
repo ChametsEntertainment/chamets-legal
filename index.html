@@ -152,24 +152,21 @@
     const buttons = Array.from(document.querySelectorAll(".toc-btn"));
     const sections = buttons.map((button) => document.getElementById(button.dataset.target)).filter(Boolean);
     const headerBar = document.querySelector(".top");
+    const reduceMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     function headerOffset() {
       return Math.round(headerBar.getBoundingClientRect().height);
-    }
-    function syncHeader() {
-      document.documentElement.style.setProperty("--header", headerOffset() + "px");
     }
     function jump(id) {
       const target = document.getElementById(id);
       if (!target) return;
-      syncHeader();
-      target.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
+      const top = Math.max(0, Math.round(target.getBoundingClientRect().top + window.scrollY - headerOffset() - 16));
+      window.scrollTo({ top, behavior: reduceMotion() ? "auto" : "smooth" });
       history.replaceState(null, "", "#" + id);
     }
     buttons.forEach((button) => button.addEventListener("click", () => jump(button.dataset.target)));
     const topButton = document.getElementById("to-top");
-    topButton.addEventListener("click", () => window.scrollTo({ top: 0, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }));
+    topButton.addEventListener("click", () => window.scrollTo({ top: 0, behavior: reduceMotion() ? "auto" : "smooth" }));
     function sync() {
-      syncHeader();
       topButton.classList.toggle("show", window.scrollY > 420);
       let current = sections[0];
       const mark = headerOffset() + 28;
