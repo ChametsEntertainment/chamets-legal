@@ -480,9 +480,17 @@
   <script>
     const buttons = Array.from(document.querySelectorAll(".toc-btn"));
     const sections = buttons.map((button) => document.getElementById(button.dataset.target)).filter(Boolean);
+    const headerBar = document.querySelector(".top");
+    function headerOffset() {
+      return Math.round(headerBar.getBoundingClientRect().height);
+    }
+    function syncHeader() {
+      document.documentElement.style.setProperty("--header", headerOffset() + "px");
+    }
     function jump(id) {
       const target = document.getElementById(id);
       if (!target) return;
+      syncHeader();
       target.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
       history.replaceState(null, "", "#" + id);
     }
@@ -490,14 +498,17 @@
     const topButton = document.getElementById("to-top");
     topButton.addEventListener("click", () => window.scrollTo({ top: 0, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }));
     function sync() {
+      syncHeader();
       topButton.classList.toggle("show", window.scrollY > 420);
       let current = sections[0];
+      const mark = headerOffset() + 28;
       for (const section of sections) {
-        if (section.getBoundingClientRect().top <= 240) current = section;
+        if (section.getBoundingClientRect().top <= mark) current = section;
       }
       buttons.forEach((button) => button.classList.toggle("active", current && button.dataset.target === current.id));
     }
     window.addEventListener("scroll", sync, { passive: true });
+    window.addEventListener("resize", sync);
     sync();
     if (location.hash) jump(location.hash.slice(1));
   </script>
