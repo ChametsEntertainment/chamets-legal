@@ -5,30 +5,151 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Privacy Policy · Chamets</title>
   <style>
-    :root { color-scheme: dark; }
-    body { margin: 0; background: #10051B; color: #F4E9FF; font: 16px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
-    main { max-width: 760px; margin: 0 auto; padding: 28px 20px 64px; }
+    :root {
+      color-scheme: dark;
+      --ink: #100b1d;
+      --night: #1a102c;
+      --card: rgba(255,255,255,0.05);
+      --line: rgba(255,255,255,0.1);
+      --text: #f6eeff;
+      --muted: #c9bdd9;
+      --pink: #f69add;
+      --ice: #90e8ff;
+      --gold: #ffe4a2;
+      --header: 74px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--text);
+      background:
+        radial-gradient(900px 420px at 10% -10%, rgba(186,139,255,0.28), transparent 60%),
+        radial-gradient(700px 380px at 100% 0%, rgba(246,154,221,0.18), transparent 55%),
+        var(--ink);
+      font: 16px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    a { color: var(--ice); }
+    .top {
+      position: sticky;
+      top: 0;
+      z-index: 5;
+      backdrop-filter: blur(16px);
+      background: rgba(16, 11, 29, 0.86);
+      border-bottom: 1px solid var(--line);
+    }
+    .top-inner, main { width: min(1080px, calc(100% - 32px)); margin: 0 auto; }
+    .top-inner { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: var(--header); }
+    .brand { color: #fff; text-decoration: none; font-weight: 700; letter-spacing: 0.04em; }
+    .brand span { color: var(--pink); }
+    .docs { display: flex; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
+    .doc-link {
+      color: var(--muted);
+      text-decoration: none;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 7px 12px;
+      font-size: 13px;
+      transition: transform 160ms ease, background 160ms ease, color 160ms ease, border-color 160ms ease;
+    }
+    .doc-link.current, .doc-link:hover { color: #180c2c; background: linear-gradient(90deg, #96dfff, #ba8bff, #ff87d6); border-color: transparent; }
+    .doc-link:active, .toc-btn:active, .home-card:active, .to-top:active { transform: scale(0.97); }
+    main { padding: 28px 0 88px; }
+    .layout { display: grid; grid-template-columns: minmax(0, 250px) minmax(0, 1fr); gap: 28px; align-items: start; }
+    .layout > * { min-width: 0; }
+    .hero, .toc, .doc, .home-card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+    }
+    .hero { padding: 22px 22px 18px; margin-bottom: 16px; }
+    .eyebrow { margin: 0 0 8px; color: var(--gold); font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; }
     h1, h2, h3 { color: #fff; line-height: 1.25; }
-    a { color: #96DFFF; }
-    table { width: 100%; border-collapse: collapse; margin: 12px 0 24px; font-size: 14px; }
-    th, td { border: 1px solid #3A2A52; padding: 8px 10px; vertical-align: top; text-align: left; }
-    th { background: #1B0E2C; color: #FF87D6; }
-    code { color: #BA8BFF; }
-    nav { display: flex; gap: 16px; flex-wrap: wrap; margin-bottom: 24px; }
+    h1 { margin: 0; font-size: clamp(28px, 5vw, 40px); }
+    .kicker { margin: 10px 0 0; color: var(--muted); }
+    .toc { position: sticky; top: calc(var(--header) + 16px); padding: 16px; max-width: 100%; min-width: 0; max-height: calc(100vh - var(--header) - 32px); overflow: auto; }
+    .toc-label { margin: 0 0 10px; color: var(--pink); font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; }
+    .toc-list { display: flex; flex-direction: column; gap: 8px; }
+    .toc-btn {
+      appearance: none;
+      width: 100%;
+      text-align: left;
+      color: var(--text);
+      background: rgba(255,255,255,0.04);
+      border: 1px solid transparent;
+      border-radius: 14px;
+      padding: 9px 11px;
+      font: inherit;
+      font-size: 13px;
+      cursor: pointer;
+      transition: background 160ms ease, border-color 160ms ease, transform 160ms ease;
+    }
+    .toc-btn.sub { margin-left: 10px; width: calc(100% - 10px); color: var(--muted); font-size: 12px; }
+    .toc-btn:hover, .toc-btn.active { background: rgba(144, 232, 255, 0.12); border-color: rgba(144, 232, 255, 0.45); color: #fff; }
+    .doc { padding: 8px 22px 28px; }
+    .doc h1 { display: none; }
+    .doc h2, .doc h3 { scroll-margin-top: calc(var(--header) + 18px); }
+    .doc h2 { margin: 28px 0 10px; padding-top: 8px; border-top: 1px solid var(--line); font-size: 22px; }
+    .doc h2:first-of-type { border-top: 0; }
+    .doc h3 { margin: 22px 0 8px; color: var(--pink); font-size: 17px; }
+    .doc p, .doc li { color: #efe6fb; }
+    .doc strong { color: #fff; }
+    .table-wrap { overflow-x: auto; margin: 12px 0 22px; border: 1px solid var(--line); border-radius: 16px; }
+    table { width: 100%; border-collapse: collapse; min-width: 520px; font-size: 14px; }
+    th, td { padding: 10px 12px; vertical-align: top; text-align: left; border-bottom: 1px solid var(--line); }
+    th { color: var(--pink); background: rgba(27, 14, 44, 0.9); }
+    tr:last-child td { border-bottom: 0; }
+    code { color: #d7c2ff; }
+    .home { display: grid; gap: 14px; }
+    .home h1 { margin-bottom: 6px; }
+    .home p { color: var(--muted); }
+    .home-card { display: block; padding: 18px 18px 16px; text-decoration: none; color: inherit; transition: transform 160ms ease, border-color 160ms ease; }
+    .home-card:hover { border-color: rgba(246, 154, 221, 0.55); }
+    .home-card strong { display: block; color: #fff; font-size: 20px; }
+    .home-card span { color: var(--muted); }
+    .to-top {
+      position: fixed;
+      right: 16px;
+      bottom: 16px;
+      border: 0;
+      border-radius: 999px;
+      padding: 10px 14px;
+      color: #180c2c;
+      background: linear-gradient(90deg, #96dfff, #ff87d6);
+      font: inherit;
+      font-weight: 700;
+      cursor: pointer;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 180ms ease, transform 160ms ease;
+    }
+    .to-top.show { opacity: 1; pointer-events: auto; }
+    @media (max-width: 820px) {
+      .layout { grid-template-columns: minmax(0, 1fr); }
+      .toc { position: static; max-height: none; }
+      .toc-list { flex-direction: row; flex-wrap: nowrap; overflow-x: auto; padding-bottom: 4px; }
+      .toc-btn, .toc-btn.sub { width: auto; margin-left: 0; white-space: nowrap; }
+      .top-inner { align-items: flex-start; flex-direction: column; padding: 12px 0; }
+      .docs { justify-content: flex-start; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .doc-link, .toc-btn, .home-card, .to-top { transition: none; }
+    }
   </style>
 </head>
 <body>
+  <div class="top"><div class="top-inner">
+    <a class="brand" href="https://ChametsEntertainment.github.io/chamets-legal/">Chamets <span>Legal</span></a>
+    <div class="docs"><a class="doc-link" href="https://ChametsEntertainment.github.io/chamets-legal/chamets/terms">Terms of Service</a><a class="doc-link current" href="https://ChametsEntertainment.github.io/chamets-legal/chamets/privacy">Privacy Policy</a><a class="doc-link" href="https://ChametsEntertainment.github.io/chamets-legal/chamets/support">User Support</a></div>
+  </div></div>
   <main>
-    <nav>
-      <a href="https://ChametsEntertainment.github.io/chamets-legal/chamets/terms">Terms of Service</a>
-      <a href="https://ChametsEntertainment.github.io/chamets-legal/chamets/privacy">Privacy Policy</a>
-      <a href="https://ChametsEntertainment.github.io/chamets-legal/chamets/support">User Support</a>
-    </nav>
-    <h1>Privacy Policy</h1>
+    <div class="layout"><nav class="toc" aria-label="Contents"><p class="toc-label">Contents</p><div class="toc-list"><button type="button" class="toc-btn top" data-target="1-information-we-handle">1. Information we handle</button><button type="button" class="toc-btn top" data-target="2-complete-feature-paths">2. Complete feature paths</button><button type="button" class="toc-btn sub" data-target="entry-country-and-session">Entry, country, and session</button><button type="button" class="toc-btn sub" data-target="legal-and-support">Legal and support</button><button type="button" class="toc-btn sub" data-target="street-posts-friends-and-safety">Street, posts, friends, and safety</button><button type="button" class="toc-btn sub" data-target="lounges-voice-and-video">Lounges, voice, and video</button><button type="button" class="toc-btn sub" data-target="orbit-journal-drinks-and-games">Orbit, journal, drinks, and games</button><button type="button" class="toc-btn sub" data-target="me-and-clinks">Me and Clinks</button><button type="button" class="toc-btn top" data-target="3-permissions">3. Permissions</button><button type="button" class="toc-btn top" data-target="4-facial-data">4. Facial data</button><button type="button" class="toc-btn sub" data-target="4-1-what-chamets-collects">4.1 What Chamets collects</button><button type="button" class="toc-btn sub" data-target="4-2-how-a-photo-may-be-used">4.2 How a photo may be used</button><button type="button" class="toc-btn sub" data-target="4-3-sharing-disclosure-and-where-the-photo-is-kept">4.3 Sharing, disclosure, and where the photo is kept</button><button type="button" class="toc-btn sub" data-target="4-4-retention">4.4 Retention</button><button type="button" class="toc-btn sub" data-target="4-5-this-chapter-is-the-facial-data-explanation">4.5 This chapter is the facial-data explanation</button><button type="button" class="toc-btn top" data-target="5-third-party-services">5. Third-party services</button><button type="button" class="toc-btn top" data-target="6-purchases">6. Purchases</button><button type="button" class="toc-btn top" data-target="7-deletion">7. Deletion</button><button type="button" class="toc-btn top" data-target="8-children">8. Children</button><button type="button" class="toc-btn top" data-target="9-sale-of-information">9. Sale of information</button><button type="button" class="toc-btn top" data-target="10-changes">10. Changes</button><button type="button" class="toc-btn top" data-target="11-contact">11. Contact</button></div></nav><div><header class="hero"><p class="eyebrow">Chamets legal</p><h1>Privacy Policy</h1><p class="kicker">How Chamets handles information</p></header><article class="doc"><h1 id="privacy-policy">Privacy Policy</h1>
 <p><strong>Last updated:</strong> December 24, 2026</p>
 <p>This Privacy Policy explains how Chamets handles information when you use the Chamets iOS app (Bundle ID <code>com.chamets.xigky</code>). Chamets is for adults 18 and older. By using Chamets you agree to this policy and to the Terms of Service.</p>
 <p>Chamets is a home-bar social app. You can browse Street, join lounges with live voice and video, share posts, chat with friends, keep a night journal, mix virtual drinks, play bar games, send gifts with Clinks, and manage your profile.</p>
-<h2>1. Information we handle</h2>
+<h2 id="1-information-we-handle">1. Information we handle</h2>
 <p>Chamets keeps the information needed to run the features you use:</p>
 <ul>
 <li>Age confirmation and the country you choose. Chamets does not use device location.</li>
@@ -45,10 +166,10 @@
 <li>A record that the notification permission request has already been shown.</li>
 </ul>
 <p>Chamets also operates a Chamets service for accounts, lounges, posts, messages, Clinks, and reports. Information used by those features is kept so the service can show Street, Lounge, Messages, and Me when you return.</p>
-<h2>2. Complete feature paths</h2>
+<h2 id="2-complete-feature-paths">2. Complete feature paths</h2>
 <p>The tables below use the labels shown in the current Chamets app.</p>
-<h3>Entry, country, and session</h3>
-<table>
+<h3 id="entry-country-and-session">Entry, country, and session</h3>
+<div class="table-wrap"><table>
 <thead>
 <tr>
 <th>Path</th>
@@ -95,9 +216,9 @@
 <td><strong>Me</strong> → <strong>Settings &amp; Safety</strong> → <strong>Delete Account</strong> → <strong>Delete</strong></td>
 <td>Permanently erases your account and its content. See section 7.</td>
 </tr>
-</tbody></table>
-<h3>Legal and support</h3>
-<table>
+</tbody></table></div>
+<h3 id="legal-and-support">Legal and support</h3>
+<div class="table-wrap"><table>
 <thead>
 <tr>
 <th>Path</th>
@@ -128,9 +249,9 @@
 <td><strong>Me</strong> → <strong>Settings &amp; Safety</strong> → <strong>Safety &amp; Contact</strong> → <strong>User Support</strong></td>
 <td>Opens User Support inside Chamets.</td>
 </tr>
-</tbody></table>
-<h3>Street, posts, friends, and safety</h3>
-<table>
+</tbody></table></div>
+<h3 id="street-posts-friends-and-safety">Street, posts, friends, and safety</h3>
+<div class="table-wrap"><table>
 <thead>
 <tr>
 <th>Path</th>
@@ -143,7 +264,7 @@
 </tr>
 <tr>
 <td><strong>Street</strong> → <strong>New post</strong> → <strong>Publish</strong></td>
-<td>Saves your text and any attached photo and shows the post to other guests.</td>
+<td>On the first post, Chamets opens <strong>Before you post</strong>. After you tap <strong>Agree</strong>, the post text and any attached photo are saved and shown to other guests.</td>
 </tr>
 <tr>
 <td><strong>Street post</strong> → like or comment</td>
@@ -152,6 +273,10 @@
 <tr>
 <td><strong>Street post</strong> → <strong>Hide post</strong></td>
 <td>Hides that post from your view.</td>
+</tr>
+<tr>
+<td>Your own <strong>Street post</strong> → <strong>Delete post</strong> → <strong>Delete</strong></td>
+<td>Removes that post from Street.</td>
 </tr>
 <tr>
 <td><strong>Street post</strong> → <strong>Report or block</strong> → <strong>Submit</strong></td>
@@ -166,12 +291,16 @@
 <td>Stores private messages and photos so both people can read them.</td>
 </tr>
 <tr>
+<td>Tab <strong>Messages</strong> → a friend → <strong>Record voice message</strong></td>
+<td>Asks for microphone access, then stores the voice message so both people can play it.</td>
+</tr>
+<tr>
 <td><strong>Safety &amp; Contact</strong> → <strong>Report inappropriate activity</strong> → <strong>Submit</strong></td>
 <td>Records a safety report for review within 24 hours.</td>
 </tr>
-</tbody></table>
-<h3>Lounges, voice, and video</h3>
-<table>
+</tbody></table></div>
+<h3 id="lounges-voice-and-video">Lounges, voice, and video</h3>
+<div class="table-wrap"><table>
 <thead>
 <tr>
 <th>Path</th>
@@ -226,9 +355,9 @@
 <td>Lounge → <strong>Leave</strong></td>
 <td>Ends voice and video. A host chooses <strong>Close lounge</strong>, which removes the lounge and its chat, or <strong>Transfer host</strong>.</td>
 </tr>
-</tbody></table>
-<h3>Orbit, journal, drinks, and games</h3>
-<table>
+</tbody></table></div>
+<h3 id="orbit-journal-drinks-and-games">Orbit, journal, drinks, and games</h3>
+<div class="table-wrap"><table>
 <thead>
 <tr>
 <th>Path</th>
@@ -255,9 +384,9 @@
 <td><strong>Games</strong> and <strong>My spirit</strong></td>
 <td>Saves your progress and activity.</td>
 </tr>
-</tbody></table>
-<h3>Me and Clinks</h3>
-<table>
+</tbody></table></div>
+<h3 id="me-and-clinks">Me and Clinks</h3>
+<div class="table-wrap"><table>
 <thead>
 <tr>
 <th>Path</th>
@@ -280,9 +409,9 @@
 <td><strong>Settings &amp; Safety</strong> → <strong>Change country</strong></td>
 <td>Saves a different country.</td>
 </tr>
-</tbody></table>
-<h2>3. Permissions</h2>
-<table>
+</tbody></table></div>
+<h2 id="3-permissions">3. Permissions</h2>
+<div class="table-wrap"><table>
 <thead>
 <tr>
 <th>Permission</th>
@@ -310,21 +439,21 @@
 <td>The first time Street opens after you sign in</td>
 <td>Chamets sends notifications related to the features you use in the app, according to how the app works. You can turn them off at any time in iOS Settings.</td>
 </tr>
-</tbody></table>
+</tbody></table></div>
 <p>Chamets does not ask for location or contacts.</p>
-<h2>4. Facial data</h2>
-<h3>4.1 What Chamets collects</h3>
+<h2 id="4-facial-data">4. Facial data</h2>
+<h3 id="4-1-what-chamets-collects">4.1 What Chamets collects</h3>
 <p>Chamets does not collect faceprints, face geometry, or other biometric face templates. Chamets does not run face recognition.</p>
 <p>You may choose a photo with <strong>Photo library</strong>, <strong>Camera</strong>, or <strong>Take photo</strong>. A photo you choose may show a face if that is what the picture contains. Chamets treats that file as an ordinary photo, not as a biometric scan.</p>
-<h3>4.2 How a photo may be used</h3>
+<h3 id="4-2-how-a-photo-may-be-used">4.2 How a photo may be used</h3>
 <p>A chosen photo is used only for the feature where you attached it: a post, your profile, or a private chat. Live lounge video is shown to guests in that lounge and is not recorded. Chamets does not use the photo to identify you, and does not sell photo content.</p>
-<h3>4.3 Sharing, disclosure, and where the photo is kept</h3>
+<h3 id="4-3-sharing-disclosure-and-where-the-photo-is-kept">4.3 Sharing, disclosure, and where the photo is kept</h3>
 <p>A photo stays with the Chamets feature you attached it to, so that post, profile, or chat can show it again. Chamets stores it with its service provider and does not share it with advertisers. Apple may process the photo only as part of the ordinary iOS photo picker you operate.</p>
-<h3>4.4 Retention</h3>
+<h3 id="4-4-retention">4.4 Retention</h3>
 <p>A chosen photo is kept with the related Chamets content until you remove that content or use <strong>Delete Account</strong>. <strong>Delete Account</strong> erases the Chamets information saved for this app, including attached photos.</p>
-<h3>4.5 This chapter is the facial-data explanation</h3>
+<h3 id="4-5-this-chapter-is-the-facial-data-explanation">4.5 This chapter is the facial-data explanation</h3>
 <p>This chapter explains collection, use, disclosure, sharing, and retention of photos that may depict a face. Chamets does not collect biometric facial data.</p>
-<h2>5. Third-party services</h2>
+<h2 id="5-third-party-services">5. Third-party services</h2>
 <p>Chamets does not send your posts, photos, voice, video, or messages to a third-party automated analysis service. There is no generated or analyzed content feature in this app.</p>
 <p>Chamets uses these service providers:</p>
 <ul>
@@ -332,20 +461,45 @@
 <li><strong>LiveKit</strong> carries live lounge voice and video between guests. To do this it receives your audio and video while you share them, your account identifier and display name, and connection information such as your IP address. Chamets does not record lounge audio or video.</li>
 <li><strong>Apple</strong> processes Sign in with Apple and Clink purchases. Apple&#39;s own privacy policy covers that handling.</li>
 </ul>
-<h2>6. Purchases</h2>
+<h2 id="6-purchases">6. Purchases</h2>
 <p>Clink packs are sold through Apple. The store lists packs from lower price to higher price: Dram, Gill, Tumbler, Pint, Quart, Pottle, Gallon, and Firkin. Chamets stores the Clink balance used for gifts and lounge skins. Chamets does not store your Apple ID password or full payment card.</p>
-<h2>7. Deletion</h2>
+<h2 id="7-deletion">7. Deletion</h2>
 <p><strong>Sign Out</strong> ends the current session. <strong>Delete Account</strong> permanently erases your account, profile, photos, posts, drinks, private chats, lounges you host, your lounge messages, and your Clink records, and it cannot be undone. Safety reports may be kept so we can handle abuse. Removing the app also removes what is kept only on your iPhone, such as your journal.</p>
-<h2>8. Children</h2>
+<h2 id="8-children">8. Children</h2>
 <p>Chamets is not directed to children. You must be 18 or older. If we learn that a person under 18 is using Chamets, we will close that use.</p>
-<h2>9. Sale of information</h2>
+<h2 id="9-sale-of-information">9. Sale of information</h2>
 <p>Chamets does not sell personal information.</p>
-<h2>10. Changes</h2>
+<h2 id="10-changes">10. Changes</h2>
 <p>We may update this policy. The date at the top shows the latest version. Continued use of Chamets after an update means you accept the revised policy.</p>
-<h2>11. Contact</h2>
+<h2 id="11-contact">11. Contact</h2>
 <p>For privacy questions, inappropriate activity, or account help, email <a href="mailto:ChametsEntertainment@gmail.com">ChametsEntertainment@gmail.com</a>. You can also open <strong>Me</strong> → <strong>Settings &amp; Safety</strong> → <strong>Safety &amp; Contact</strong>, or open <strong>User Support</strong>. Reports are reviewed within 24 hours.</p>
 <p>Read the <a href="https://ChametsEntertainment.github.io/chamets-legal/chamets/terms">Terms of Service</a> and <a href="https://ChametsEntertainment.github.io/chamets-legal/chamets/support">User Support</a>.</p>
-
+</article></div></div>
   </main>
+  <button type="button" class="to-top" id="to-top">Top</button>
+  <script>
+    const buttons = Array.from(document.querySelectorAll(".toc-btn"));
+    const sections = buttons.map((button) => document.getElementById(button.dataset.target)).filter(Boolean);
+    function jump(id) {
+      const target = document.getElementById(id);
+      if (!target) return;
+      target.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
+      history.replaceState(null, "", "#" + id);
+    }
+    buttons.forEach((button) => button.addEventListener("click", () => jump(button.dataset.target)));
+    const topButton = document.getElementById("to-top");
+    topButton.addEventListener("click", () => window.scrollTo({ top: 0, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }));
+    function sync() {
+      topButton.classList.toggle("show", window.scrollY > 420);
+      let current = sections[0];
+      for (const section of sections) {
+        if (section.getBoundingClientRect().top <= 240) current = section;
+      }
+      buttons.forEach((button) => button.classList.toggle("active", current && button.dataset.target === current.id));
+    }
+    window.addEventListener("scroll", sync, { passive: true });
+    sync();
+    if (location.hash) jump(location.hash.slice(1));
+  </script>
 </body>
 </html>
